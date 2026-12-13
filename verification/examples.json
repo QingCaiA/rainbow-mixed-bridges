@@ -1,0 +1,20 @@
+{
+  "cases": 1184,
+  "boundary_checks": 4,
+  "two": {
+    "base_vertices": 7,
+    "vertices": 23,
+    "base_edges": 7,
+    "direct_edges": 1,
+    "base_forest": false,
+    "exponent": "6/5"
+  },
+  "three": {
+    "base_vertices": 7,
+    "vertices": 31,
+    "base_edges": 7,
+    "direct_edges": 2,
+    "base_forest": false,
+    "exponent": "7/6"
+  }
+}

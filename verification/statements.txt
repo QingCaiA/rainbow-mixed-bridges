@@ -1,0 +1,588 @@
+Rainbow.Crossing.charges.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S T : Finset V}
+  {c : V → V → C} {B : Finset C} {r x : ℕ} (_sub : T ⊆ S) (sn : S.card ≤ Rainbow.Ranks.size r x) (z : ℕ) :
+  Rainbow.Crossing.load c S B T ≤ T.card * z + (Rainbow.Crossing.active c S B T z).card * Rainbow.Ranks.size r x
+'Rainbow.Crossing.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.pressure.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r x L j Q : ℕ} (hr : 2 ≤ r) (px : 1 ≤ x) (jr : j < r)
+  (st : Rainbow.Ranks.Stock c S r x (Rainbow.Ranks.labels r (L + 6 * r) + 2 * Q)) :
+  ∃ (i : ℕ),
+    j ≤ i ∧
+      i < r ∧
+        ∃ (B : Finset C),
+          Rainbow.Caps c S B (Rainbow.Ranks.quota r x (i + 1)) (Rainbow.Ranks.ceiling r x) ∧
+            Q * Rainbow.Ranks.bulk r x * Rainbow.Ranks.quota r x (i + 1) <
+              Rainbow.Crossing.load c S B (Rainbow.Ranks.EvenScale.centres c S (r - j) L)
+'Rainbow.Crossing.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.account.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S T : Finset V}
+  {c : V → V → C} {B : Finset C} {r x j i R W : ℕ} (px : 1 ≤ x) (ji : j ≤ i) (sn : S.card ≤ Rainbow.Ranks.size r x)
+  (sub : T ⊆ S)
+  (cost : (R * W + R) * Rainbow.Ranks.bulk r x * Rainbow.Ranks.quota r x (i + 1) < Rainbow.Crossing.load c S B T)
+  (few : T.card ≤ R * Rainbow.Ranks.bulk r x) :
+  R * Rainbow.Ranks.quota r x j < (Rainbow.Crossing.active c S B T (W * Rainbow.Ranks.quota r x (i + 1))).card
+'Rainbow.Crossing.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.alternative.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r x L h j R : ℕ} (hr : 2 ≤ r) (px : 1 ≤ x) (hh : 3 ≤ h) (jr : j < r)
+  (st : Rainbow.Ranks.Stock c S r x (Rainbow.Ranks.labels r (L + 6 * r) + 2 * Rainbow.Crossing.factor h R)) :
+  Rainbow.Crossing.Flexible c S (Rainbow.Ranks.EvenScale.centres c S (r - j) L) r x j h R
+'Rainbow.Crossing.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.simultaneous {r h : ℕ} (hr : 2 ≤ r) (hh : 3 ≤ h) (L R : ℕ) :
+  ∃ (D : ℕ),
+    0 < D ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∃ (x : ℕ),
+          1 ≤ x ∧
+            ↑k ^ (1 + 1 / (2 * ↑r + 1)) / ↑D ≤ ↑(Rainbow.Ranks.size r x) ∧
+              ∃ (e : Fin k → ℕ),
+                ∑ i : Fin k, e i = (Rainbow.Ranks.size r x).choose 2 ∧
+                  (∃ (c : Fin (Rainbow.Ranks.size r x) → Fin (Rainbow.Ranks.size r x) → Fin k), Rainbow.Matches e c) ∧
+                    ∀ (c : Fin (Rainbow.Ranks.size r x) → Fin (Rainbow.Ranks.size r x) → Fin k),
+                      Rainbow.Matches e c → Rainbow.Crossing.Package c Finset.univ r x L h R
+'Rainbow.Crossing.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.twinsAt {n t i : ℕ} (hi : i < n + t + 1) (r s : ℕ) :
+  (Rainbow.Crossing.ring n t r s).Twin (Rainbow.Crossing.lengths n r s i) i
+'Rainbow.Crossing.twinsAt' depends on axioms: [propext, Quot.sound]
+
+Rainbow.Crossing.markedRing (n t r s : ℕ) :
+  Rainbow.Crossing.Marked (Rainbow.Crossing.ring n t r s) (Rainbow.Crossing.terminals n t)
+'Rainbow.Crossing.markedRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.boundedRing {r s : ℕ} (n t : ℕ) (le : s ≤ r) : (Rainbow.Crossing.ring n t r s).Bounded r
+'Rainbow.Crossing.boundedRing' depends on axioms: [propext, Quot.sound]
+
+Rainbow.Crossing.topRing (n t r s : ℕ) : (Rainbow.Crossing.ring n t r s).Twin r 0
+'Rainbow.Crossing.topRing' depends on axioms: [propext, Quot.sound]
+
+Rainbow.Crossing.unequalRing {n r s : ℕ} (hn : 5 ≤ n) (hr : 2 ≤ r) (le : s ≤ r) :
+  Rainbow.Crossing.Class n 0 r s (2 * r + 1)
+'Rainbow.Crossing.unequalRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.extraSite {n t r : ℕ} (hn : 5 ≤ n) (ht : 1 ≤ t) (hr : 2 ≤ r) :
+  Rainbow.Crossing.Class n t r r (2 * r + 2)
+'Rainbow.Crossing.extraSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.shape {n : ℕ} (hn : 5 ≤ n) (t r s : ℕ) :
+  Rainbow.Graph.Connected ((Rainbow.Crossing.ring n t r s).Edge (Rainbow.Crossing.arc (n + t)))
+      (Rainbow.Crossing.ring n t r s).vertices ∧
+    Rainbow.Spectrum.Two (Rainbow.Crossing.ring n t r s).vertices
+        ((Rainbow.Crossing.ring n t r s).Edge (Rainbow.Crossing.arc (n + t))) ∧
+      ¬Rainbow.Spectrum.Forest (Finset.range (Rainbow.Crossing.ring n t r s).q) (Rainbow.Crossing.arc (n + t))
+'Rainbow.Crossing.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.input {r : ℕ} (hr : 2 ≤ r) :
+  Rainbow.Substitution.Exact (Rainbow.Spectrum.exampleGraph 1 r).vertices
+    ((Rainbow.Spectrum.exampleGraph 1 r).Edge Rainbow.Spectrum.line) (2 * r + 1)
+'Rainbow.Crossing.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.operation {n r s : ℕ} (hn : 5 ≤ n) (hr : 2 ≤ r) (hs : 2 ≤ s) (le : s ≤ r) :
+  Rainbow.Substitution.Exact (Rainbow.Spectrum.exampleGraph 1 r).vertices
+      ((Rainbow.Spectrum.exampleGraph 1 r).Edge Rainbow.Spectrum.line) (2 * r + 1) ∧
+    Rainbow.Substitution.Exact (Rainbow.Spectrum.exampleGraph 1 s).vertices
+        ((Rainbow.Spectrum.exampleGraph 1 s).Edge Rainbow.Spectrum.line) (2 * s + 1) ∧
+      Rainbow.Crossing.Class n 0 r s (2 * r + 1) ∧
+        ¬Rainbow.Substitution.HasPower (Rainbow.Crossing.ring n 0 r s).vertices
+            ((Rainbow.Crossing.ring n 0 r s).Edge (Rainbow.Crossing.arc (n + 0))) (13 / 11)
+'Rainbow.Crossing.operation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.sameCycle {n r : ℕ} (hn : 5 ≤ n) (hr : 2 ≤ r) :
+  Rainbow.Crossing.Class (n + 1) 0 r r (2 * r + 1) ∧
+    Rainbow.Crossing.Class n 1 r r (2 * r + 2) ∧
+      Filter.Tendsto
+        (fun (k : ℕ) => ↑(Rainbow.Crossing.threshold n 1 r r k) / ↑(Rainbow.Crossing.threshold (n + 1) 0 r r k))
+        Filter.atTop (nhds 0)
+'Rainbow.Crossing.sameCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.linearLimit.{u_1} {W : Type u_1} {X : Finset W} {H : W → W → Prop} {α : ℝ}
+  (lin : Rainbow.PruneRank.Linear X H) (rate' : Rainbow.Substitution.HasPower X H α) : α ≤ 1
+'Rainbow.Crossing.linearLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Units.numerator.{u_1} {W : Type u_1} {X : Finset W} {H : W → W → Prop} {r a b : ℕ}
+  (u : Rainbow.Crossing.Units X H r) (ap : 0 < a) (bp : 0 < b) (cop : a.Coprime b)
+  (g : Rainbow.Substitution.HasPower X H (1 + ↑a / ↑b)) : a = 1 ∧ (b = 2 * r + 1 ∨ b = 2 * r + 2)
+'Rainbow.Crossing.Units.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Units.test.{u_1} {W : Type u_1} {X : Finset W} {H : W → W → Prop} {r : ℕ}
+  (u : Rainbow.Crossing.Units X H r) : ¬Rainbow.Substitution.HasPower X H (13 / 11)
+'Rainbow.Crossing.Units.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.obstruction {r : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r)
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r)
+  (plan : Rainbow.Crossing.Plan D G 5 (Finset.range P.q)) (ne : D.Nonempty) (full : ∀ a ∈ D, P.Twin r a) :
+  Rainbow.Crossing.Units P.vertices (P.Edge G) r
+'Rainbow.Crossing.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.unequal {r i : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r)
+  (l : ∀ (i : ℕ), ¬G i i) (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (top : P.Twin r i)
+  (plan : Rainbow.Crossing.Plan D G 5 (Finset.range P.q)) (few : Rainbow.Spectrum.FewEdges D G) :
+  Rainbow.Crossing.Units P.vertices (P.Edge G) r
+'Rainbow.Crossing.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.shortForest {r i : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r)
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (tree : Rainbow.Spectrum.Forest (Finset.range P.q) G)
+  (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (top : P.Twin r i)
+  (plan : Rainbow.Crossing.Plan D G 3 (Finset.range P.q)) (full : ∀ a ∈ D, P.Twin r a) :
+  Rainbow.Crossing.Units P.vertices (P.Edge G) r
+'Rainbow.Crossing.shortForest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.realizeLong.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r b : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile}
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (tree : Rainbow.Spectrum.Forest D G)
+  (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (plan : Rainbow.Crossing.Plan D G 5 (Finset.range P.q))
+  (cap : Rainbow.Caps c S ∅ b (b ^ 2))
+  (pool :
+    Rainbow.Crossing.Pool c S (Rainbow.Ranks.EvenScale.centres c S r (Rainbow.Spectrum.budget r P.q P.m))
+      (Rainbow.Crossing.room P.q) (Rainbow.Crossing.count P.q * b)) :
+  Rainbow.Graph.Copy c P.vertices (P.Edge G)
+'Rainbow.Crossing.realizeLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.evenLong {r : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 1 ≤ r)
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (tree : Rainbow.Spectrum.Forest D G)
+  (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (plan : Rainbow.Crossing.Plan D G 5 (Finset.range P.q))
+  (hit : Rainbow.Substitution.Conflict P.vertices (P.Edge G) r) :
+  Rainbow.Substitution.Exact P.vertices (P.Edge G) (2 * r + 2)
+'Rainbow.Crossing.evenLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.cyclic {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (l : ∀ (i : ℕ), ¬G i i)
+  (sub : D ⊆ Finset.range P.q) (full : ∀ a ∈ D, P.Twin 1 a) (bad : ¬Rainbow.Spectrum.Forest D G) :
+  Rainbow.PruneRank.Linear P.vertices (P.Edge G)
+'Rainbow.Crossing.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.trichotomy {r : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r)
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r)
+  (plan : Rainbow.Crossing.Plan D G 5 (Finset.range P.q)) (ne : D.Nonempty) (full : ∀ a ∈ D, P.Twin r a) :
+  (¬Rainbow.Spectrum.Forest D G → Rainbow.PruneRank.Linear P.vertices (P.Edge G)) ∧
+    (Rainbow.Spectrum.FewEdges D G → Rainbow.Substitution.Exact P.vertices (P.Edge G) (2 * r + 1)) ∧
+      (Rainbow.Spectrum.Forest D G →
+        ¬Rainbow.Spectrum.FewEdges D G → Rainbow.Substitution.Exact P.vertices (P.Edge G) (2 * r + 2))
+'Rainbow.Crossing.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.bridge_room.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {B : Finset C} {b A h : ℕ} {w : V} (H : Rainbow.Caps c S B b A) (hh : 3 ≤ h) (hw : w ∈ S)
+  (dw : Rainbow.bridgeRate h * b < (Rainbow.nbr c S B w).card) (j : ℕ) (jh : j ≤ h) :
+  ∃ T ⊆ Rainbow.nbr c S B w,
+    (∀ y ∈ T, Rainbow.FinishAt c (Rainbow.nbr c S B w) w h y) ∧ 4 * b + 4 < (Rainbow.deep c T ∅ h j).card
+'Rainbow.bridge_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.free_bridge.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {B : Finset C} {b A h : ℕ} {v w : V} (H : Rainbow.Caps c S B b A) (hh : 3 ≤ h) (hv : v ∈ S)
+  (hw : w ∈ S) (ne : v ≠ w) (dv : Rainbow.freeRate h * b < (Rainbow.nbr c S B v).card)
+  (dw : Rainbow.freeRate h * b < (Rainbow.nbr c S B w).card) (l : ℕ) (hl : 3 ≤ l) (lh : l ≤ h) (F : Finset C)
+  (hf : F.card ≤ h) : ∃ (f : ℕ → V), Rainbow.Trail c S F f l ∧ f 0 = v ∧ f l = w
+'Rainbow.free_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ranks.EvenScale.teamAt.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r i h L M x : ℕ} (hr : 1 ≤ r) (px : 1 ≤ x) (hp : 1 ≤ h) (hi : i < r)
+  (st : Rainbow.Ranks.EvenScale.Reserve c S r x M) (rich : Rainbow.Ranks.labels r h ≤ M)
+  (o : Rainbow.Ranks.Board c S r L h) :
+  ∃ (j : ℕ) (X : Finset V), Rainbow.Ranks.EvenScale.Group c S r x h i X ∧ (∀ v ∈ X, o.rank v = j) ∧ 1 ≤ j ∧ j < r
+'Rainbow.Ranks.EvenScale.teamAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ranks.EvenScale.selected.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r L M x : ℕ} (hr : 1 ≤ r) (px : 1 ≤ x) (st : Rainbow.Ranks.EvenScale.Reserve c S r x M)
+  (rich : Rainbow.Ranks.labels r (L + 6 * r) ≤ M) : ∃ v ∈ S, Rainbow.Long.Supply c S v r L
+'Rainbow.Ranks.EvenScale.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ranks.EvenScale.pool.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r m R L x : ℕ} (hr : 1 ≤ r) (px : 1 ≤ x) (hm : 3 ≤ m)
+  (st : Rainbow.Ranks.EvenScale.Stock c S r x (Rainbow.Ranks.EvenScale.needed r m L R)) :
+  Rainbow.Crossing.Pool c S (Rainbow.Ranks.EvenScale.centres c S r L) m (R * Rainbow.Ranks.EvenScale.quota r x 0)
+'Rainbow.Ranks.EvenScale.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ranks.EvenScale.fiveVector {r m : ℕ} (hr : 1 ≤ r) (hm : 3 ≤ m) (L R : ℕ) :
+  ∃ (D : ℕ),
+    0 < D ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∃ (n : ℕ),
+          ↑k ^ (1 + 1 / (2 * ↑r + 2)) / ↑D ≤ ↑n ∧
+            ∃ (e : Fin k → ℕ),
+              ∑ i : Fin k, e i = n.choose 2 ∧
+                (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+                  ∀ (c : Fin n → Fin n → Fin k),
+                    Rainbow.Matches e c →
+                      ∃ (b : ℕ),
+                        Rainbow.Caps c Finset.univ ∅ b (b ^ 2) ∧
+                          Rainbow.Crossing.Pool c Finset.univ (Rainbow.Ranks.EvenScale.centres c Finset.univ r L) m
+                            (R * b)
+'Rainbow.Ranks.EvenScale.fiveVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.extend.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T U : Finset V} {F : Finset C} {h j : ℕ} {v w : V} (sym : ∀ (a b : V), c a b = c b a) (sub : T ⊆ S)
+  (base : ∀ y ∈ T, v ≠ y → Rainbow.Crossing.Five c S h v y) (endpt : w ∈ Rainbow.layer c h T j) (ne : v ≠ w)
+  (vu : v ∉ U) (wu : w ∉ U) (u : U.card + j + 1 ≤ h) (f : F.card + j ≤ h) :
+  ∃ (g : ℕ → V), Rainbow.Trail c (S \ U) F g (5 + j) ∧ g 0 = v ∧ g (5 + j) = w
+'Rainbow.Crossing.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.long.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N m : ℕ}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) (sub : T ⊆ S) (room : Rainbow.Crossing.height m + 4 ≤ h) {Z : ℕ}
+  (enough : (Z + Rainbow.Crossing.loss m * b) * d ≤ N) :
+  ∃ Y ⊆ T, Z < Y.card ∧ ∀ v ∈ Y, ∀ w ∈ Y, v ≠ w → Rainbow.Crossing.Channel c S 5 m v w
+'Rainbow.Crossing.Sample.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.volume.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C)
+  (S T : Finset V) (B : Finset C) : (Rainbow.Crossing.edges c S B T).card = ∑ v ∈ T, (Rainbow.nbr c S B v).card
+'Rainbow.Crossing.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.remove.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T Y : Finset V} {B : Finset C} {N : ℕ} (ts : T ⊆ S) (_ys : Y ⊆ S)
+  (big : 1000 * N + 2 * (Y.card * S.card) ≤ (Rainbow.Crossing.edges c S B T).card) :
+  ∃ E ⊆ Rainbow.Crossing.edges c S B T, E.card = 1000 * N ∧ ∀ e ∈ E, e.1 ∉ Y ∧ e.2 ∉ Y
+'Rainbow.Crossing.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.balanced.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T U Y : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A L r : ℕ} (cap : Rainbow.Caps c S B b A) (hr : 1 ≤ r)
+  (ts : T ⊆ S) (tu : T ⊆ U) (high : ∀ v ∈ T, Rainbow.Long.Supply c S v r (L + 6))
+  (weak : ∀ v ∈ S, Rainbow.Long.Supply c S v r L → v ∈ U) (wd : Rainbow.Ranks.width L * b ≤ d)
+  (cover : ∀ v ∈ U, d < (Rainbow.nbr c S B v).card → v ∈ Y) (es : E ⊆ Rainbow.Crossing.edges c S B T)
+  (away : ∀ e ∈ E, e.1 ∉ Y ∧ e.2 ∉ Y) :
+  E ⊆ Rainbow.pairs c S B ∧
+    (∀ e ∈ E, e.1 ∈ T) ∧ Rainbow.Nested.MapCap E Prod.fst S d ∧ Rainbow.Nested.MapCap E Prod.snd S d
+'Rainbow.Crossing.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.five.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N m : ℕ} {v w : V}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) (space : m + 4 ≤ h) (vs : v ∈ S) (ws : w ∈ S) (ne : v ≠ w)
+  (a : Rainbow.Crossing.Ready c E N h v) (r : Rainbow.Crossing.Ready c E N h w) : Rainbow.Crossing.Five c S m v w
+'Rainbow.Crossing.Sample.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.connected {P : Rainbow.Spectrum.Profile} (ne : 1 ≤ P.q) (n : ℕ) :
+  Rainbow.Graph.Connected (P.Edge (Rainbow.Crossing.arc n)) P.vertices
+'Rainbow.Crossing.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.forget {n : ℕ} {P : Rainbow.Spectrum.Profile} {u v : ℕ × ℕ} (e : P.Edge (Rainbow.Crossing.arc n) u v)
+  (pos : 0 < u.2) : P.Edge Rainbow.Spectrum.line u v
+'Rainbow.Crossing.forget' depends on axioms: [propext]
+
+Rainbow.Crossing.onBase {n : ℕ} {P : Rainbow.Spectrum.Profile} {i j : ℕ}
+  (e : P.Edge (Rainbow.Crossing.arc n) (Rainbow.Spectrum.Profile.base i) (Rainbow.Spectrum.Profile.base j)) :
+  Rainbow.Crossing.arc n i j
+'Rainbow.Crossing.onBase' depends on axioms: [propext]
+
+Rainbow.Crossing.two {n : ℕ} {P : Rainbow.Spectrum.Profile} (hn : 2 ≤ n) (count : P.q = n + 1) :
+  Rainbow.Spectrum.Two P.vertices (P.Edge (Rainbow.Crossing.arc n))
+'Rainbow.Crossing.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.missing.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ} (s : Rainbow.Crossing.Sample c S T B E b A d N h)
+  (v : V) :
+  Rainbow.Nested.Few (E ×ˢ E)
+    (fun (z : (V × V) × V × V) =>
+      c v z.1.1 ∉ Rainbow.Crossing.frequent c E N z.1.2 ∧
+        (z.1.2 = z.2.2 ∨ c z.1.2 z.2.2 = c v z.1.1 ∨ c z.1.2 z.2.2 = c z.1.1 z.1.2))
+    (E.card * (3 * N))
+'Rainbow.Crossing.Sample.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.middle.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B F : Finset C} {E : Finset (V × V)} {d b A h N : ℕ}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) (hf : F.card ≤ h) (v w : V) :
+  Rainbow.Nested.Few (E ×ˢ E)
+    (fun (z : (V × V) × V × V) =>
+      c v z.1.1 ∉ Rainbow.Crossing.frequent c E N z.1.2 ∧
+        c w z.2.1 ∉ Rainbow.Crossing.frequent c E N z.2.2 ∧ ¬Rainbow.Crossing.Compatible c F v w z.1 z.2)
+    (7000 * (N * N))
+'Rainbow.Crossing.Sample.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.choose.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T U : Finset V} {B F : Finset C} {E : Finset (V × V)} {d b A h N : ℕ} {v w : V}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) (a : Rainbow.Crossing.Ready c E N h v)
+  (b' : Rainbow.Crossing.Ready c E N h w) (u : U.card + 4 ≤ h) (f : F.card + 2 ≤ h) :
+  ∃ e ∈ E,
+    ∃ z ∈ E,
+      Rainbow.Crossing.Leg c E N v (insert v (insert w U)) F e ∧
+        Rainbow.Crossing.Leg c E N w (insert e.1 (insert e.2 (insert v (insert w U))))
+            (insert (c v e.1) (insert (c e.1 e.2) F)) z ∧
+          Rainbow.Crossing.Compatible c F v w e z
+'Rainbow.Crossing.Sample.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.emptyRoot.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {L : ℕ} {v : V} (hv : v ∈ S) : v ∈ Rainbow.Ranks.EvenScale.centres c S 0 L
+'Rainbow.Crossing.emptyRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.decorate.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile}
+  (sym : ∀ (u v : V), c u v = c v u) (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) {g : ℕ → V}
+  (fit : Rainbow.Crossing.Maps c S G (Finset.range P.q) g)
+  (rich : ∀ i ∈ D, g i ∈ Rainbow.Ranks.EvenScale.centres c S r (Rainbow.Spectrum.budget r P.q P.m)) :
+  Rainbow.Graph.Copy c P.vertices (P.Edge G)
+'Rainbow.Crossing.decorate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.network.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S T : Finset V}
+  {c : V → V → C} {r h : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} {m : ℕ}
+  (sym : ∀ (u v : V), c u v = c v u) (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r)
+  (plan : Rainbow.Crossing.Plan D G m (Finset.range P.q)) (few : Rainbow.Spectrum.FewEdges D G)
+  (space : P.q * P.q + P.q ≤ h) (ts : T ⊆ Rainbow.Ranks.EvenScale.centres c S r (Rainbow.Spectrum.budget r P.q P.m))
+  (big : P.q < T.card) (can : ∀ v ∈ T, ∀ w ∈ T, v ≠ w → Rainbow.Crossing.Channel c S m h v w) :
+  Rainbow.Graph.Copy c P.vertices (P.Edge G)
+'Rainbow.Crossing.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.scale_le {r x : ℕ} (hr : 2 ≤ r) (px : 1 ≤ x) : Rainbow.Substitution.scale r x ≤ Rainbow.Ranks.bulk r x
+'Rainbow.Crossing.scale_le' depends on axioms: [propext, Quot.sound]
+
+Rainbow.Crossing.escape.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r x : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r) (px : 1 ≤ x)
+  (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (plan : Rainbow.Crossing.Routes D G (Finset.range P.q))
+  (few : Rainbow.Spectrum.FewEdges D G)
+  (force :
+    Rainbow.Crossing.Package c S r x (Rainbow.Spectrum.budget r P.q P.m) (Rainbow.Crossing.room P.q)
+      (Rainbow.Crossing.count P.q))
+  (avoid : ¬Rainbow.Graph.Copy c P.vertices (P.Edge G)) :
+  Rainbow.Crossing.count P.q * Rainbow.Ranks.bulk r x <
+    (Rainbow.Ranks.EvenScale.centres c S r (Rainbow.Spectrum.budget r P.q P.m)).card
+'Rainbow.Crossing.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.realize.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r x : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r) (px : 1 ≤ x)
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (tree : Rainbow.Spectrum.Forest (Finset.range P.q) G)
+  (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (plan : Rainbow.Crossing.Routes D G (Finset.range P.q))
+  (few : Rainbow.Spectrum.FewEdges D G)
+  (force :
+    Rainbow.Crossing.Package c S r x (Rainbow.Spectrum.budget r P.q P.m) (Rainbow.Crossing.room P.q)
+      (Rainbow.Crossing.count P.q)) :
+  Rainbow.Graph.Copy c P.vertices (P.Edge G)
+'Rainbow.Crossing.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.freeLaw {r i : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r)
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (tree : Rainbow.Spectrum.Forest (Finset.range P.q) G)
+  (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (top : P.Twin r i)
+  (plan : Rainbow.Crossing.Routes D G (Finset.range P.q)) (few : Rainbow.Spectrum.FewEdges D G) :
+  Rainbow.Substitution.Exact P.vertices (P.Edge G) (2 * r + 1)
+'Rainbow.Crossing.freeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.classify {r i : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r)
+  (s : ∀ (i j : ℕ), G i j → G j i) (l : ∀ (i : ℕ), ¬G i i) (tree : Rainbow.Spectrum.Forest (Finset.range P.q) G)
+  (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (top : P.Twin r i)
+  (plan : Rainbow.Crossing.Routes D G (Finset.range P.q)) (full : ∀ a ∈ D, P.Twin r a) :
+  (Rainbow.Spectrum.FewEdges D G → Rainbow.Substitution.Exact P.vertices (P.Edge G) (2 * r + 1)) ∧
+    (¬Rainbow.Spectrum.FewEdges D G → Rainbow.Substitution.Exact P.vertices (P.Edge G) (2 * r + 2))
+'Rainbow.Crossing.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.route.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {h q m : ℕ} {G : ℕ → ℕ → Prop} {D X : Finset ℕ} {f : ℕ → V} (sym : ∀ (u v : V), c u v = c v u)
+  (start : Rainbow.Crossing.Maps c S G D f)
+  (can : ∀ i ∈ D, ∀ j ∈ D, i ≠ j → Rainbow.Crossing.Channel c S m h (f i) (f j)) (plan : Rainbow.Crossing.Plan D G m X)
+  (small : X.card ≤ q) (space : q * q + q ≤ h) : ∃ (g : ℕ → V), Rainbow.Crossing.Maps c S G X g ∧ ∀ i ∈ D, g i = f i
+'Rainbow.Crossing.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.oddPool.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r x L m j R : ℕ} (hr : 2 ≤ r) (px : 1 ≤ x) (hm : 3 ≤ m) (jr : j < r)
+  (st : Rainbow.Ranks.Stock c S r x (Rainbow.Crossing.oddLabels r m L R)) :
+  Rainbow.Crossing.Pool c S (Rainbow.Ranks.EvenScale.centres c S (r - j) L) m (R * Rainbow.Ranks.quota r x j)
+'Rainbow.Crossing.oddPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.oddVector {r m : ℕ} (hr : 2 ≤ r) (hm : 3 ≤ m) (L R : ℕ) :
+  ∃ (D : ℕ),
+    0 < D ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∃ (x : ℕ),
+          1 ≤ x ∧
+            ↑k ^ (1 + 1 / (2 * ↑r + 1)) / ↑D ≤ ↑(Rainbow.Ranks.size r x) ∧
+              ∃ (e : Fin k → ℕ),
+                ∑ i : Fin k, e i = (Rainbow.Ranks.size r x).choose 2 ∧
+                  (∃ (c : Fin (Rainbow.Ranks.size r x) → Fin (Rainbow.Ranks.size r x) → Fin k), Rainbow.Matches e c) ∧
+                    ∀ (c : Fin (Rainbow.Ranks.size r x) → Fin (Rainbow.Ranks.size r x) → Fin k),
+                      Rainbow.Matches e c → Rainbow.Crossing.RichPairs c Finset.univ r x m L R
+'Rainbow.Crossing.oddVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.longLaw {r i : ℕ} {D : Finset ℕ} {G : ℕ → ℕ → Prop} {P : Rainbow.Spectrum.Profile} (hr : 2 ≤ r)
+  (l : ∀ (i : ℕ), ¬G i i) (marked : Rainbow.Crossing.Marked P D) (short : P.Bounded r) (top : P.Twin r i)
+  (plan : Rainbow.Crossing.Plan D G 5 (Finset.range P.q)) (few : Rainbow.Spectrum.FewEdges D G) :
+  Rainbow.Substitution.Exact P.vertices (P.Edge G) (2 * r + 1)
+'Rainbow.Crossing.longLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Plan.sub {m : ℕ} {G : ℕ → ℕ → Prop} {D X : Finset ℕ} (a : Rainbow.Crossing.Plan D G m X) : D ⊆ X
+'Rainbow.Crossing.Plan.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Segment.bound {m l : ℕ} {G : ℕ → ℕ → Prop} {D X : Finset ℕ} {p : ℕ → ℕ}
+  (a : Rainbow.Crossing.Segment D X G p l) (small : (X ∪ Rainbow.verts p l).card ≤ m) : l + 1 ≤ m
+'Rainbow.Crossing.Segment.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.openings.{u_1, u_2} {V : Type u_1} {C : Type u_2} {S : Finset V} {c : V → V → C} {B : Finset C}
+  {b A h : ℕ} {x y : V} [DecidableEq V] [DecidableEq C] (cap : Rainbow.Caps c S B b A) (hh : 3 ≤ h) (xs : x ∈ S)
+  (ys : y ∈ S) (ne : x ≠ y) (dx : Rainbow.Crossing.price h * b < (Rainbow.nbr c S B x).card)
+  (dy : Rainbow.Crossing.price h * b < (Rainbow.nbr c S B y).card) : Rainbow.Crossing.OpenPair c S h x y
+'Rainbow.Crossing.openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.pathColour.{u_1, u_2} {V : Type u_1} {C : Type u_2} {c : V → V → C} {l : ℕ} {p : ℕ → ℕ} {g u : ℕ → V}
+  {a b : ℕ} (sym : ∀ (v w : V), c v w = c w v) (eq : ∀ i ≤ l, u (p i) = g i) (over : Rainbow.Crossing.OnPath p l a b) :
+  ∃ i < l, c (u a) (u b) = c (g i) (g (i + 1)) ∧ (a = p i ∧ b = p (i + 1) ∨ b = p i ∧ a = p (i + 1))
+'Rainbow.Crossing.pathColour' does not depend on any axioms
+
+Rainbow.Crossing.splice.{u_1, u_2} {V : Type u_1} {C : Type u_2} {S U : Finset V} {c : V → V → C} {F : Finset C} {l : ℕ}
+  {G : ℕ → ℕ → Prop} {D X : Finset ℕ} {p : ℕ → ℕ} {f : ℕ → V} [DecidableEq V] [DecidableEq C] {g : ℕ → V}
+  (sym : ∀ (a b : V), c a b = c b a) (sub : D ⊆ X) (a : Rainbow.Crossing.Segment D X G p l)
+  (old : Rainbow.Crossing.Maps c S G X f) (t : Rainbow.Trail c (S \ U) F g l) (g0 : g 0 = f (p 0)) (gl : g l = f (p l))
+  (ban : ∀ i ∈ X, f i ∉ U → f i = f (p 0) ∨ f i = f (p l)) (ink : ∀ i ∈ X, ∀ j ∈ X, c (f i) (f j) ∈ F) :
+  ∃ (u : ℕ → V), Rainbow.Crossing.Maps c S G (X ∪ Rainbow.verts p l) u ∧ ∀ i ∈ X, u i = f i
+'Rainbow.Crossing.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.shorter.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S : Finset V} {h r : ℕ} {v : V} (sym : ∀ (v w : V), c v w = c w v) (use : Rainbow.Long.Supply c S v (r + 1) h) :
+  Rainbow.Long.Supply c S v r h
+'Rainbow.Crossing.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.promote.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {b A L r : ℕ} {v : V} (cap : Rainbow.Caps c S B b A) (hr : 1 ≤ r) (hv : v ∈ S)
+  (inside : T ⊆ Rainbow.nbr c S B v) (high : ∀ y ∈ T, Rainbow.Long.Supply c S y r (L + 6))
+  (many : Rainbow.Ranks.width L * b < T.card) : Rainbow.Long.Supply c S v r L
+'Rainbow.Crossing.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.mem_hubs.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq C] {c : V → V → C} {T : Finset V}
+  {E : Finset (V × V)} {h N : ℕ} {v : V} :
+  v ∈ Rainbow.Crossing.hubs c T E N h ↔ v ∈ T ∧ Rainbow.Crossing.Ready c E N h v
+'Rainbow.Crossing.mem_hubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.blocked.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ} (s : Rainbow.Crossing.Sample c S T B E b A d N h)
+  (small : (Rainbow.Crossing.hubs c T E N h).card * d ≤ N) :
+  ∃ (F : V → Finset C),
+    (∀ (x : V), (F x).card ≤ h) ∧
+      Rainbow.Nested.Few (E ×ˢ E) (fun (z : (V × V) × V × V) => z.1.1 ≠ z.2.1 ∧ c z.1.1 z.2.1 ∉ F z.1.1)
+        (110000 * (N * N))
+'Rainbow.Crossing.Sample.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.plentiful.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C]
+  {c : V → V → C} {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) : N < (Rainbow.Crossing.hubs c T E N h).card * d
+'Rainbow.Crossing.Sample.plentiful' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.ranked.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S U : Finset V}
+  {c : V → V → C} {r x L h j i : ℕ} (hr : 2 ≤ r) (px : 1 ≤ x) (hp : 1 ≤ h) (sn : S.card ≤ Rainbow.Ranks.size r x)
+  (rich : Rainbow.Crossing.Inputs c (S \ U) r x h j) (o : Rainbow.Ranks.Board c (S \ U) (r + 1) L h) (ji : j ≤ i)
+  (ir : i < r) :
+  ∃ (m : ℕ) (X : Finset V),
+    Rainbow.Ranks.Group c (S \ U) r x h i X ∧ (∀ v ∈ X, o.rank v = m) ∧ 1 ≤ m ∧ m ∈ Set.range o.rank
+'Rainbow.Crossing.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.survivingRoot.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S U : Finset V}
+  {c : V → V → C} {r x L j : ℕ} (hr : 2 ≤ r) (px : 1 ≤ x) (jr : j < r) (sn : S.card ≤ Rainbow.Ranks.size r x)
+  (sym : ∀ (x y : V), c x y = c y x) (rich : Rainbow.Crossing.Inputs c (S \ U) r x (L + 6 * r) j) :
+  ∃ v ∈ S \ U, Rainbow.Long.Supply c (S \ U) v (r - j) L
+'Rainbow.Crossing.survivingRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.arcSym (k i j : ℕ) (e : Rainbow.Crossing.arc k i j) : Rainbow.Crossing.arc k j i
+'Rainbow.Crossing.arcSym' does not depend on any axioms
+
+Rainbow.Crossing.arcLoop {n : ℕ} (hn : 1 ≤ n) (i : ℕ) : ¬Rainbow.Crossing.arc n i i
+'Rainbow.Crossing.arcLoop' depends on axioms: [propext, Quot.sound]
+
+Rainbow.Crossing.terminal {n t i : ℕ} : i ∈ Rainbow.Crossing.terminals n t ↔ i = 0 ∨ n ≤ i ∧ i ≤ n + t
+'Rainbow.Crossing.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.span (n t : ℕ) : Rainbow.Crossing.terminals n t ∪ Rainbow.verts id n = Finset.range (n + t + 1)
+'Rainbow.Crossing.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.ringPlan {n : ℕ} (hn : 5 ≤ n) (t : ℕ) :
+  Rainbow.Crossing.Plan (Rainbow.Crossing.terminals n t) (Rainbow.Crossing.arc (n + t)) 5 (Finset.range (n + t + 1))
+'Rainbow.Crossing.ringPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.directTree {n : ℕ} (hn : 5 ≤ n) (t : ℕ) :
+  Rainbow.Spectrum.Forest (Rainbow.Crossing.terminals n t) (Rainbow.Crossing.arc (n + t))
+'Rainbow.Crossing.directTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.directFew {n : ℕ} (hn : 5 ≤ n) :
+  Rainbow.Spectrum.FewEdges (Rainbow.Crossing.terminals n 0) (Rainbow.Crossing.arc (n + 0))
+'Rainbow.Crossing.directFew' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.directMany {n t : ℕ} (hn : 5 ≤ n) (ht : 1 ≤ t) :
+  ¬Rainbow.Spectrum.FewEdges (Rainbow.Crossing.terminals n t) (Rainbow.Crossing.arc (n + t))
+'Rainbow.Crossing.directMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.notForest {n : ℕ} (hn : 2 ≤ n) :
+  ¬Rainbow.Spectrum.Forest (Finset.range (n + 1)) (Rainbow.Crossing.arc n)
+'Rainbow.Crossing.notForest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.leg_mem.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq C] {c : V → V → C} {U : Finset V}
+  {F : Finset C} {E : Finset (V × V)} {N : ℕ} {v : V} {e : V × V} :
+  e ∈ Rainbow.Crossing.legs c E N v U F ↔ e ∈ E ∧ Rainbow.Crossing.Leg c E N v U F e
+'Rainbow.Crossing.leg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.sample_rare.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq C] {c : V → V → C}
+  {E : Finset (V × V)} {N : ℕ} {v : V} {i : C} (out : i ∉ Rainbow.Crossing.frequent c E N v) :
+  {e ∈ E | c v e.2 = i}.card ≤ N
+'Rainbow.Crossing.sample_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.counts.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) :
+  d ≤ N ∧ h * d ≤ N ∧ h * (2 * b) ≤ 2 * N ∧ b * d ≤ N ∧ h * (b * d) ≤ N
+'Rainbow.Crossing.Sample.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.freq.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ} (s : Rainbow.Crossing.Sample c S T B E b A d N h)
+  (x : V) : (Rainbow.Crossing.frequent c E N x).card ≤ 1000
+'Rainbow.Crossing.Sample.freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.list.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T U : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) {u : V × V → V} (m : Rainbow.Nested.MapCap E u S d)
+  (hu : U.card ≤ h) : Rainbow.Nested.Few E (fun (e : V × V) => u e ∈ U) N
+'Rainbow.Crossing.Sample.list' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.paint.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B F : Finset C} {E : Finset (V × V)} {d b A h N : ℕ}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) (hf : F.card ≤ h) :
+  Rainbow.Nested.Few E (fun (e : V × V) => c e.1 e.2 ∈ F) (2 * N)
+'Rainbow.Crossing.Sample.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.echo.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ} {v : V}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) {u : V × V → V} (m : Rainbow.Nested.MapCap E u S d) {e : V × V}
+  (he : e ∈ E) (hv : v ∈ S) : Rainbow.Nested.Few E (fun (z : V × V) => v ≠ u z ∧ c v (u z) = c e.1 e.2) N
+'Rainbow.Crossing.Sample.echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.cross.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B F : Finset C} {E : Finset (V × V)} {d b A h N : ℕ}
+  (s : Rainbow.Crossing.Sample c S T B E b A d N h) (hf : F.card ≤ h) :
+  Rainbow.Nested.Few (E ×ˢ E) (fun (z : (V × V) × V × V) => z.1.2 ≠ z.2.2 ∧ c z.1.2 z.2.2 ∈ F) (2 * N * N)
+'Rainbow.Crossing.Sample.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.Sample.joint.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T : Finset V} {B : Finset C} {E : Finset (V × V)} {d b A h N : ℕ} (s : Rainbow.Crossing.Sample c S T B E b A d N h)
+  {u : V × V → V} (m : Rainbow.Nested.MapCap E u S d) (v : V) : Rainbow.Nested.Few E (fun (z : V × V) => u z = v) N
+'Rainbow.Crossing.Sample.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.sharp {r : ℕ} (hr : 2 ≤ r) {m : ℕ} (hm : 3 ≤ m) (L R : ℕ) :
+  ∃ (B : ℕ) (M : ℕ),
+    1 ≤ B ∧
+      1 ≤ M ∧
+        ∀ᶠ (k : ℕ) in Filter.atTop,
+          ∃ (x : ℕ),
+            1 ≤ x ∧
+              Rainbow.Ranks.bulk r x ≤ k ∧
+                k ≤ B * Rainbow.Ranks.bulk r x ∧
+                  (∃ (e : Fin k → ℕ),
+                      ∑ i : Fin k, e i = (Rainbow.Ranks.size r x).choose 2 ∧
+                        (∃ (c : Fin (Rainbow.Ranks.size r x) → Fin (Rainbow.Ranks.size r x) → Fin k),
+                            Rainbow.Matches e c) ∧
+                          ∀ (c : Fin (Rainbow.Ranks.size r x) → Fin (Rainbow.Ranks.size r x) → Fin k),
+                            Rainbow.Matches e c → Rainbow.Crossing.RichPairs c Finset.univ r x m L R) ∧
+                    ∀ (e : Fin k → ℕ),
+                      ∑ i : Fin k, e i = (Rainbow.Ranks.size r x).choose 2 →
+                        ∃ (c : Fin (Rainbow.Ranks.size r x) → Fin (Rainbow.Ranks.size r x) → Fin k),
+                          Rainbow.Matches e c ∧
+                            ∀ j < r,
+                              ∀ a ≥ 1,
+                                (Rainbow.Ranks.EvenScale.centres c Finset.univ (r - j) a).card ≤
+                                  M * Rainbow.Ranks.quota r x j
+'Rainbow.Crossing.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.costs.{u_1} {V : Type u_1} {S : Finset V} {K J b A m R h W M : ℕ} (pw : 1 ≤ W) (bp : 1 ≤ b)
+  (bk : b ≤ K) (jk : J ≤ K) (scale : S.card * A ≤ K * K * b) (eq : M = Rainbow.Crossing.multiplier m R h W) :
+  1 ≤ M * K * b ∧
+    b ≤ W * b ∧
+      (h + 1) * (b * (W * b)) ≤ M * K * b ∧
+        S.card * (1000 * (2 * A) * (W * b)) ≤ M * K * b * (M * K * b) ∧
+          (R * J + Rainbow.Crossing.loss m * b) * (W * b) ≤ M * K * b
+'Rainbow.Crossing.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Crossing.transport.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S T U : Finset V} {B : Finset C} {K J b A L r m R : ℕ} (cap : Rainbow.Caps c S B b A) (hr : 1 ≤ r) (hm : 3 ≤ m)
+  (ts : T ⊆ S) (tu : T ⊆ U) (us : U ⊆ S) (high : ∀ v ∈ T, Rainbow.Long.Supply c S v r (L + 6))
+  (weak : ∀ v ∈ S, Rainbow.Long.Supply c S v r L → v ∈ U) (bk : b ≤ K) (jk : J ≤ K) (scale : S.card * A ≤ K * K * b)
+  (cheap : J * S.card ≤ K * b) (volume' : Rainbow.Crossing.weight m L R * K * b < ∑ v ∈ T, (Rainbow.nbr c S B v).card) :
+  Rainbow.Crossing.Pool c S U m (R * J)
+'Rainbow.Crossing.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
